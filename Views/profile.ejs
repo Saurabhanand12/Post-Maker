@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+</head>
+<body>
+    <div class="d-flex justify-content-between" style="margin-right: 40px;margin-top: 40px;margin-left: 106px;">
+        <h2 class="fw-bold pb-4 pt-1" style="font-family:Arial, Helvetica, sans-serif">USER PROFILE </h2>
+        <a href="/logout" class="btn btn-danger px-2 py-4 rounded">Logout User</a>
+    </div>
+    <div class="container mt-5">
+        <div class="d-flex mb-3 gap-4">
+            <div class="rounded" style="height:50px;width:50px">
+                <a href="/profile/upload"><img class="overflow-hidden rounded" style="height:100%; width:100%; object-fit:cover;" src="/image/uploads/<%= user.profilepic %>"  alt="profilepic" ></a>
+            </div>
+            <h3 class="fw-bold">Hello , <%=user.name%> 👋</h3>
+        </div>
+        <h6 class="text-white ">You can Create a new Post </h6>
+        <form action="/post" method="post">
+            <textarea class="bg-transparent text-white mt-4 rounded mb-1 p-1" placeholder="What's on your Mind ?" style="resize:none;height: 100px;width: 550px;" name="content"></textarea>
+            <input type="submit" value="Create New Post" class="bg-primary px-2 py-3 rounded d-flex flex-block text-white " style="border: none;">
+        </form>
+        <div>
+            <h3 class="mt-4 mb-3">Your Posts </h3>
+            <div class="postcontainer mb-3">
+                <% user.post.reverse().forEach(function(post){ %>
+                    <div class="bg-transparent rounded mb-3" style="border: 2px solid rgb(93, 90, 90);min-height: 110px;width: 550px;padding:10px">
+                        <div class="mb-1" style="color:rgb(73, 161, 238);">@<%=user.username%></div>
+                        <p style="font-size: 12px;"><%=post.content%></p>
+                        <small style="font-size: 11px;"><%= post.likes.length %> likes</small>
+                        <div class="gap-5 d-flex">
+                            <a href="/like/<%=post._id%>" style="color:rgb(73, 161, 238);font-size:small;text-decoration: none;">
+                                <%=post.likes.indexOf(user._id) === -1 ? "Like 👍" : "Unlike 👎"%>
+                            </a>
+                            <div  class="dropdown">
+                                <a href="" style="color:rgb(160, 196, 227);font-size:small;text-decoration: none;" data-bs-toggle="dropdown">Edit</a> 
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item bg-warning rounded p-1" href="/edit/<%=post._id%>">Update Post</a></li>
+                                    <li><a class="dropdown-item bg-danger rounded p-1" href="/delete/<%=post._id%>">Delete Post</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
